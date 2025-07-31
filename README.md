@@ -66,7 +66,7 @@ Connect to Flink SQL Client and execute Fluss setup:
 
 ```bash
 # Enter Flink SQL client
-docker-compose exec jobmanager ./bin/sql-client.sh
+docker-compose exec jobmanager /opt/flink/bin/sql-client.sh
 
 # In SQL client, execute the Fluss setup script
 SOURCE '/opt/fluss-demo/fluss.sql';
@@ -77,7 +77,7 @@ Or alternatively, execute the SQL file directly:
 ```bash
 # Copy SQL file to container and execute
 docker cp fluss.sql $(docker-compose ps -q jobmanager):/tmp/fluss.sql
-docker-compose exec jobmanager ./bin/sql-client.sh -f /tmp/fluss.sql
+docker-compose exec jobmanager /opt/flink/bin/sql-client.sh -f /tmp/fluss.sql
 ```
 
 ### 5. Load Data into MySQL

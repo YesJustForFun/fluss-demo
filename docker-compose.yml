@@ -1,6 +1,4 @@
 ---
-version: '3.8'
-
 services:
   # Fluss Coordinator Server
   coordinator-server:
@@ -50,7 +48,19 @@ services:
     image: fluss/quickstart-flink:1.20-0.7.0
     ports:
       - "8081:8081"
-    command: jobmanager
+    command: |
+      bash -c "
+        echo 'Downloading connectors...'
+        cd /opt/flink/lib
+        # Download MySQL CDC connector
+        wget -q https://repo1.maven.org/maven2/org/apache/flink/flink-sql-connector-mysql-cdc/3.1.1/flink-sql-connector-mysql-cdc-3.1.1.jar
+        # Download MySQL JDBC connector (use 3.3.0-1.20 which is compatible with Flink 1.20)
+        wget -q https://repo1.maven.org/maven2/org/apache/flink/flink-connector-jdbc/3.3.0-1.20/flink-connector-jdbc-3.3.0-1.20.jar
+        # Download MySQL driver
+        wget -q https://repo1.maven.org/maven2/com/mysql/mysql-connector-j/8.0.33/mysql-connector-j-8.0.33.jar
+        echo 'Connectors downloaded'
+        /docker-entrypoint.sh jobmanager
+      "
     environment:
       - |
         FLINK_PROPERTIES=
@@ -63,7 +73,19 @@ services:
     image: fluss/quickstart-flink:1.20-0.7.0
     depends_on:
       - jobmanager
-    command: taskmanager
+    command: |
+      bash -c "
+        echo 'Downloading connectors...'
+        cd /opt/flink/lib
+        # Download MySQL CDC connector
+        wget -q https://repo1.maven.org/maven2/org/apache/flink/flink-sql-connector-mysql-cdc/3.1.1/flink-sql-connector-mysql-cdc-3.1.1.jar
+        # Download MySQL JDBC connector (use 3.3.0-1.20 which is compatible with Flink 1.20)
+        wget -q https://repo1.maven.org/maven2/org/apache/flink/flink-connector-jdbc/3.3.0-1.20/flink-connector-jdbc-3.3.0-1.20.jar
+        # Download MySQL driver
+        wget -q https://repo1.maven.org/maven2/com/mysql/mysql-connector-j/8.0.33/mysql-connector-j-8.0.33.jar
+        echo 'Connectors downloaded'
+        /docker-entrypoint.sh taskmanager
+      "
     environment:
       - |
         FLINK_PROPERTIES=
